@@ -431,10 +431,13 @@
       '📅 ' + INVITE.dateLong + ' at ' + INVITE.timeDisplay
     ];
     INVITE.events.forEach(ev => lines.push('📍 ' + ev.title + ': ' + ev.venueName));
+    // One Google Maps link per distinct location (the ceremony and reception share a venue).
+    const mapLinks = [...new Set(INVITE.events.map(ev => ev.mapUrl ||
+      'https://maps.google.com/?q=' + encodeURIComponent(ev.mapQuery)))];
+    if (mapLinks.length) lines.push('', '🗺️ Location on Google Maps:', ...mapLinks);
     lines.push('', 'The full invitation is here:', url);
     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   }
-  document.getElementById('shareHero').addEventListener('click', share);
   document.getElementById('shareFooter').addEventListener('click', share);
 
   /* ============================================================
