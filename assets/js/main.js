@@ -54,7 +54,7 @@
   }
 
   const heroEl = document.getElementById('hero');
-  const setHero = src => heroEl.style.backgroundImage = "url('" + src + "')";
+  const setHero = src => { heroEl.style.backgroundImage = "url('" + src + "')"; if (INVITE.heroPosition && src === INVITE.heroImage) heroEl.style.backgroundPosition = INVITE.heroPosition; };
   const heroProbe = new Image();
   heroProbe.onload = () => setHero(INVITE.heroImage);
   heroProbe.onerror = () => setHero('assets/images/hero.svg');
@@ -328,6 +328,7 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     withFallback(img, 'assets/images/gallery-' + ((i % 6) + 1) + '.svg');
+    if (photo.pos) img.style.objectPosition = photo.pos;
     img.src = photo.src;
 
     const cap = document.createElement('figcaption');

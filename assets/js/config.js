@@ -26,7 +26,7 @@ const INVITE = {
   // The "Meet..." section shows ONE photo of the two of you when this is set.
   // Clear it ('') to show a portrait each instead, using groom.photo and
   // bride.photo above — that needs a solo photo of each of you.
-  couplePhoto: 'assets/images/img1.jpeg',
+  couplePhoto: 'assets/images/couple_photo.jpg',
 
   /* ---------- Date & time ---------- */
   // The wedding's own time zone, as a UTC offset. India +05:30, UK +00:00,
@@ -55,11 +55,12 @@ const INVITE = {
   hashtag: '#JohncyWedsNithya',
 
   /* ---------- Images ---------- */
-  heroImage: 'assets/images/Hero.jpeg',
+  heroImage: 'assets/images/hero.jpg',
+  heroPosition: 'center 68%',   // portrait photo: keeps the couple in view on wide screens
 
   /* ---------- Background music (optional) ---------- */
   // Drop an .mp3 in assets/audio/ and put the path here. Leave '' to hide the player.
-  music: 'assets/audio/ramba_ho_ho_ho.mp3',
+  music: 'assets/audio/photograph.mp3',
 
   /* ---------- The events ---------- */
   events: [
@@ -96,8 +97,9 @@ const INVITE = {
   /* ---------- Gallery ---------- */
   // Add or remove freely — the scatter layout adapts.
   gallery: [
-    { src: 'assets/images/img2.jpeg', caption: 'Side by Side' },
-    { src: 'assets/images/img3.jpeg', caption: 'Happily Ever After' }
+    // pos = which part of the tall photo stays visible in the square polaroid
+    { src: 'assets/images/polaroid1.jpg', caption: 'Side by Side', pos: 'center 62%' },
+    { src: 'assets/images/polaroid2.jpg', caption: 'Happily Ever After', pos: 'center 64%' }
   ],
 
   /* ---------- Credit line in the footer ---------- */
