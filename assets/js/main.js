@@ -220,11 +220,11 @@
             esc(INVITE.dateLong) + '</span></div></li>' +
         '</ul>' +
         '<div class="venue-actions">' +
-          '<a href="https://maps.google.com/?q=' + encodeURIComponent(ev.mapQuery) + '" target="_blank" rel="noopener" ' +
+          '<a href="' + (ev.mapUrl ? esc(ev.mapUrl) : 'https://maps.google.com/?q=' + encodeURIComponent(ev.mapQuery)) + '" target="_blank" rel="noopener" ' +
             'class="btn btn-sm bg-plum text-gold border-gold rounded-pill w-100 py-2 fw-bold shimmer" ' +
             'style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase">' +
             '<i class="fas fa-directions me-1"></i> Get directions</a>' +
-          '<div class="dropdown">' +
+          (ev.calStart ? '<div class="dropdown">' +
             '<button class="btn btn-sm btn-light border-gold text-plum-dark rounded-pill w-100 py-2 fw-bold dropdown-toggle" ' +
               'type="button" data-bs-toggle="dropdown" style="font-size:.7rem">' +
               '<i class="far fa-calendar-plus me-1 text-gold"></i> Add to calendar</button>' +
@@ -234,7 +234,7 @@
               '<li><button class="dropdown-item py-2" data-cal="ics" data-idx="' + i + '" style="font-size:.8rem">' +
                 '<i class="fas fa-file-download text-primary me-2"></i>Apple / Outlook (.ics)</button></li>' +
             '</ul>' +
-          '</div>' +
+          '</div>' : '') +
         '</div>' +
       '</article>';
     venueList.appendChild(wrap);
@@ -256,7 +256,7 @@
     if (btn.dataset.cal === 'google') {
       const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
         '&text=' + encodeURIComponent(title) +
-        '&dates=' + stamp(ev.calStart) + '/' + stamp(ev.calEnd) +
+        '&dates=' + stamp(ev.calStart) + '/' + stamp(ev.calEnd || ev.calStart) +
         '&location=' + encodeURIComponent(ev.venueName) +
         '&details=' + encodeURIComponent('We would love to have you with us.');
       window.open(url, '_blank', 'noopener');
@@ -269,7 +269,7 @@
       'UID:' + Date.now() + '@wedding-invitation',
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
       'DTSTART:' + stamp(ev.calStart),
-      'DTEND:' + stamp(ev.calEnd),
+      ...(ev.calEnd ? ['DTEND:' + stamp(ev.calEnd)] : []),
       'SUMMARY:' + title,
       'LOCATION:' + ev.venueName.replace(/,/g, '\\,'),
       'END:VEVENT', 'END:VCALENDAR'

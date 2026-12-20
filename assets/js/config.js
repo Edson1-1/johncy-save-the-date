@@ -35,11 +35,11 @@ const INVITE = {
   utcOffset: '+05:30',
 
   // ISO date-time of the ceremony. Drives the countdown.
-  dateISO: '2026-12-27T11:00:00',   // TODO: confirm the ceremony time
+  dateISO: '2026-12-27T11:30:00',
   dateLong: 'Sunday, December 27th, 2026',
   dateShort: '27 December 2026',
   dateUpper: 'SUNDAY, DECEMBER 27, 2026',
-  timeDisplay: '11:00 AM',
+  timeDisplay: '11:30 AM',
 
   /* ---------- Words ---------- */
   tagline: '"Blessed to begin as one."',
@@ -68,15 +68,15 @@ const INVITE = {
       chapter: 'Chapter I',
       title: 'The Ceremony',
       icon: 'fa-ring',
-      time: '11:00',
+      time: '11:30',
       timeSuffix: 'AM',
       venueLabel: 'Church',
       venueIcon: 'fa-church',
-      venueName: 'VENUE NAME, Street / Town, District',
-      mapQuery: 'VENUE NAME Town District',       // used for the Google Maps link
+      venueName: "St. Mary's Orthodox Syrian Church, Niranam, Thiruvalla",
+      mapQuery: "St. Mary's Orthodox Syrian Church Niranam",
+      mapUrl: 'https://maps.app.goo.gl/vJDxaVgh8d2JTQ4o6',                 // optional: exact Google Maps link (beats mapQuery)
       calendarTitle: 'Wedding Ceremony',
-      calStart: '2026-12-27T11:00:00',
-      calEnd: '2026-12-27T13:00:00'
+      calStart: '2026-12-27T11:30:00'   // no end time given, so the calendar entry has none
     },
     {
       chapter: 'Chapter II',
@@ -86,11 +86,11 @@ const INVITE = {
       timeSuffix: '',                              // empty => time shown as plain text
       venueLabel: 'Hall',
       venueIcon: 'fa-building',
-      venueName: 'RECEPTION HALL NAME, Town',
-      mapQuery: 'RECEPTION HALL NAME Town',
-      calendarTitle: 'Wedding Reception',
-      calStart: '2026-12-27T13:00:00',
-      calEnd: '2026-12-27T17:00:00'
+      venueName: "Church Parish Hall, St. Mary's Orthodox Syrian Church, Niranam",
+      mapQuery: "St. Mary's Orthodox Syrian Church Niranam",
+      mapUrl: 'https://maps.app.goo.gl/vJDxaVgh8d2JTQ4o6',
+      calendarTitle: 'Wedding Reception'
+      // no calStart: the reception follows the ceremony, so it has no calendar button
     }
   ],
 
